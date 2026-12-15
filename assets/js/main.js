@@ -229,4 +229,135 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================================================
+    // PINTEREST FOOD-BLOGGER ADSENSE MANAGER — LAZY LOAD, COLLAPSE & IN-FEED
+    // =========================================================================
+    (function initAdManager() {
+        // Never run ads on dashboard, admin, login, or 404 pages
+        if (/^\/(dashboard|admin|login|404)/i.test(window.location.pathname)) return;
+
+        // Inject 1 responsive in-feed ad after the 6th visible card on Homepage / Listing grids
+        const grid = document.getElementById('allPostsGrid');
+        if (grid && !grid.querySelector('.in-feed-ad')) {
+            const cards = Array.from(grid.querySelectorAll('article.recipe-card'));
+            if (cards.length >= 6) {
+                const inFeed = document.createElement('div');
+                inFeed.className = 'ad-section in-feed-ad';
+                inFeed.innerHTML =
+                    '<div class="ad-wrapper">' +
+                    '<div class="ad-placeholder">Advertisement</div>' +
+                    '<ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>' +
+                    '</div>';
+                cards[5].insertAdjacentElement('afterend', inFeed);
+            }
+        }
+
+        const adUnits = Array.from(document.querySelectorAll('ins.adsbygoogle'));
+        if (!adUnits.length) return;
+
+        function getContainer(ins) {
+            return ins.closest('.ad-section, .sidebar-ad') || ins.parentElement;
+        }
+
+        function checkSidebarCollapse() {
+            document.querySelectorAll('aside.sidebar, aside.post-sidebar, .post-sidebar').forEach((rail) => {
+                const visible = Array.from(rail.children).filter((el) => {
+                    const st = window.getComputedStyle(el);
+                    return st.display !== 'none' && el.offsetHeight > 0;
+                });
+                if (visible.length === 0) rail.style.display = 'none';
+            });
+        }
+
+        function updateSlotState(ins) {
+            const container = getContainer(ins);
+            if (!container) return;
+            const status = ins.getAttribute('data-ad-status');
+            if (status === 'unfilled') {
+                container.classList.add('ad-collapsed');
+                container.classList.remove('ad-filled');
+                checkSidebarCollapse();
+            } else if (status === 'filled') {
+                container.classList.remove('ad-collapsed');
+                container.classList.add('ad-filled');
+            }
+        }
+
+        function scheduleFallbackCheck(ins) {
+            setTimeout(() => {
+                if (ins.getAttribute('data-ad-status') === 'filled') {
+                    updateSlotState(ins);
+                    return;
+                }
+                const iframe = ins.querySelector('iframe');
+                const hasHeight = ins.offsetHeight > 12 || (iframe && iframe.offsetHeight > 12);
+                const container = getContainer(ins);
+                if (!hasHeight && container) {
+                    container.classList.add('ad-collapsed');
+                    container.classList.remove('ad-filled');
+                    checkSidebarCollapse();
+                } else if (hasHeight && container) {
+                    container.classList.add('ad-filled');
+                    container.classList.remove('ad-collapsed');
+                }
+            }, 9000);
+        }
+
+        const mo = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+                if (m.type === 'attributes' && m.attributeName === 'data-ad-status') {
+                    updateSlotState(m.target);
+                }
+            }
+        });
+
+        function pushAd(ins) {
+            if (ins.dataset.adPushed === '1') return;
+            if (ins.getAttribute('data-adsbygoogle-status') === 'done') {
+                ins.dataset.adPushed = '1';
+                updateSlotState(ins);
+                scheduleFallbackCheck(ins);
+                return;
+            }
+            const rect = ins.getBoundingClientRect();
+            if (rect.width === 0) {
+                const container = getContainer(ins);
+                if (container) container.classList.add('ad-collapsed');
+                return;
+            }
+            ins.dataset.adPushed = '1';
+            try {
+                (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (e) {}
+            scheduleFallbackCheck(ins);
+        }
+
+        const lazyUnits = [];
+        adUnits.forEach((ins) => {
+            mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+            if (ins.getAttribute('data-ad-status')) updateSlotState(ins);
+            if (ins.hasAttribute('data-lazy-ad')) {
+                lazyUnits.push(ins);
+            } else {
+                scheduleFallbackCheck(ins);
+            }
+        });
+
+        if (lazyUnits.length) {
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            io.unobserve(entry.target);
+                            pushAd(entry.target);
+                        }
+                    });
+                }, { rootMargin: '450px 0px' });
+                lazyUnits.forEach((ins) => io.observe(ins));
+            } else {
+                lazyUnits.forEach((ins) => pushAd(ins));
+            }
+        }
+    })();
+
 });
