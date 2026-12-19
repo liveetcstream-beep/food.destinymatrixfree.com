@@ -14,7 +14,9 @@ for (const f of fs.readdirSync(postsDir)) {
   const orig = h;
   // JSON-LD: generic Organization author -> real Person author
   h = h.split('"author": { "@type": "Organization", "name": "Bite Bliss Kitchen", "url": "https://recipes.bilalmania.com" }')
-       .join('"author": { "@type": "Person", "name": "Muhammad Bilal", "url": "https://recipes.bilalmania.com/about-us" }');
+       .join('"author": { "@type": "Person", "name": "Muhammad Bilal", "url": "https://food.destinymatrixfree.com/about-us" }');
+  h = h.split('"author": { "@type": "Organization", "name": "Bite Bliss Kitchen", "url": "https://food.destinymatrixfree.com" }')
+       .join('"author": { "@type": "Person", "name": "Muhammad Bilal", "url": "https://food.destinymatrixfree.com/about-us" }');
   // Visible byline: editorial team -> real person
   h = h.split('<div class="author-avatar-md">BB</div>')
        .join('<div class="author-avatar-md">MB</div>');

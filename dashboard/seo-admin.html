@@ -1836,12 +1836,14 @@ IMPORTANT:
                 </div>`;
 
                 if (idx === 1 || idx === 3) {
+                    const adSlot = idx === 1 ? '6248953466' : '3776691034';
+                    const adPlacement = idx === 1 ? 'in-content-1' : 'in-content-2';
                     stepsHTML += `
                     <!-- In-Article Recipe Ad -->
                     <div class="ad-section in-article-ad" style="margin: 35px 0; text-align: center; clear: both;">
                         <div class="ad-wrapper" style="display: inline-block; width: 100%; min-height: 250px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px;">
-                            <div style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
-                            <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
+                            <div class="ad-placeholder" style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
+                            <ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px;" data-ad-client="ca-pub-5314498336592071" data-ad-placement="${adPlacement}" data-ad-slot="${adSlot}" data-lazy-ad="1"></ins>
                         </div>
                     </div>`;
                 }
@@ -2256,10 +2258,10 @@ IMPORTANT:
             </div>
 
             <!-- Sidebar Sticky Ad Unit -->
-            <div class="sidebar-widget sidebar-ad" style="position: sticky; top: 80px; margin-top: 25px;">
-                <div class="ad-wrapper" style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 15px; text-align: center; min-height: 280px;">
-                    <div style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
-                    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5314498336592071" data-ad-slot="7410110443" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
+            <div class="sidebar-widget sidebar-ad" style="position: sticky; top: 90px; margin-top: 25px;">
+                <div class="ad-wrapper" style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 15px; text-align: center; min-height: 600px;">
+                    <div class="ad-placeholder" style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
+                    <ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px;" data-ad-client="ca-pub-5314498336592071" data-ad-placement="sidebar" data-ad-slot="7778669703" data-lazy-ad="1"></ins>
                 </div>
             </div>
         </aside>
@@ -2652,19 +2654,29 @@ IMPORTANT:
                 </div>`;
 
                 if ((idx + 1) % 4 === 0) {
+                    const isFirstSlot = (Math.floor((idx + 1) / 4) % 2 === 1);
+                    const adPlacement = isFirstSlot ? 'in-content-1' : 'in-content-2';
+                    const adSlot = isFirstSlot ? '6248953466' : '3776691034';
                     designsHTML += `
                     <!-- AdSense In-Article Ad Unit -->
                     <div class="ad-section in-article-ad" style="margin: 35px 0; text-align: center; clear: both;">
                         <div class="ad-wrapper" style="display: inline-block; width: 100%; min-height: 250px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px;">
-                            <div style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
-                            <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
+                            <div class="ad-placeholder" style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
+                            <ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px;" data-ad-client="ca-pub-5314498336592071" data-ad-placement="${adPlacement}" data-ad-slot="${adSlot}" data-lazy-ad="1"></ins>
                         </div>
                     </div>`;
                 }
             });
 
-            // Short Table of Contents HTML (Standard 6 Thematic Links + Takeaways + FAQs)
-            const tocItemsHTML = sections.map(sec => `
+            // Full Table of Contents HTML (All recipes with anchor links; items 11+ collapsible via main.js)
+            const tocItemsHTML = (data.designs && data.designs.length > 0)
+                ? data.designs.map((d, idx) => {
+                    const anchorId = d.id || d.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `recipe-${idx + 1}`;
+                    const cls = idx >= 10 ? ' class="toc-hidden-item"' : '';
+                    return `
+                    <li${cls}><a href="#${anchorId}" style="color: #e65b3c; text-decoration: none; font-weight: 600;">${idx + 1}. ${d.title}</a></li>`;
+                }).join('')
+                : sections.map(sec => `
                     <li><a href="#${sec.secId}" style="color: #e65b3c; text-decoration: none; font-weight: 600;">${sec.num}. ${sec.title}</a></li>`).join('');
 
 
@@ -2938,7 +2950,7 @@ ${tocItemsHTML}
 
                     <div class="ad-placeholder" style="color: #6c757d; font-size: 12px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
 
-                    <ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
+                    <ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-placement="below-toc" data-ad-slot="6298794045" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
 
                 </div>
 
@@ -3008,13 +3020,13 @@ ${tocItemsHTML}
 
             <!-- Sidebar Sticky Ad Unit -->
 
-            <div class="sidebar-widget sidebar-ad" style="position: sticky; top: 80px; margin-top: 25px;">
+            <div class="sidebar-widget sidebar-ad" style="position: sticky; top: 90px; margin-top: 25px;">
 
-                <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 15px; text-align: center; min-height: 280px;">
+                <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 15px; text-align: center; min-height: 600px;">
 
-                    <div style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
+                    <div class="ad-placeholder" style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
 
-                    <ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
+                    <ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px;" data-ad-client="ca-pub-5314498336592071" data-ad-placement="sidebar" data-ad-slot="7778669703" data-lazy-ad="1"></ins>
 
                 </div>
 
@@ -3034,9 +3046,9 @@ ${tocItemsHTML}
 
             <div class="ad-wrapper" style="text-align: center; margin: 30px auto; max-width: 970px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 20px;">
 
-                <div style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
+                <div class="ad-placeholder" style="color: #6c757d; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Advertisement</div>
 
-                <ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
+                <ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-placement="above-footer" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>
 
             </div>
 

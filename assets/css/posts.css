@@ -9,7 +9,7 @@
 
 html, body {
     max-width: 100vw !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     position: relative;
     width: 100%;
 }
@@ -36,7 +36,7 @@ svg {
 }
 
 .post-hero-container {
-    max-width: 920px;
+    max-width: 1260px;
     margin: 0 auto;
     width: 100%;
     box-sizing: border-box;
@@ -117,12 +117,13 @@ svg {
    Post Layout (Desktop 2-Col -> Mobile Fluid 1-Col)
    ========================================================================== */
 .post-layout {
-    max-width: 1200px;
+    max-width: 1260px;
     margin: 2.5rem auto 4rem;
     padding: 0 1.5rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 3rem;
+    align-items: stretch;
     width: 100%;
     box-sizing: border-box;
 }
@@ -193,6 +194,28 @@ svg {
 
 .post-img-container:hover img {
     transform: scale(1.02);
+}
+
+/* Cap Tall Portrait Hero Image so content & TOC are visible without full-screen scroll */
+.post-main-content > .post-img-container {
+    max-height: min(60vh, 520px) !important;
+    overflow: hidden !important;
+}
+
+.post-main-content > .post-img-container img {
+    width: 100% !important;
+    height: min(60vh, 520px) !important;
+    max-height: min(60vh, 520px) !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+@media (max-width: 768px) {
+    .post-main-content > .post-img-container,
+    .post-main-content > .post-img-container img {
+        max-height: min(55vh, 380px) !important;
+        height: min(55vh, 380px) !important;
+    }
 }
 
 .post-img-caption {
@@ -287,6 +310,49 @@ svg {
     word-break: break-word !important;
 }
 
+.table-of-contents ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px 20px;
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-top: 12px !important;
+    line-height: 1.75 !important;
+}
+
+.table-of-contents li {
+    padding: 3px 0;
+}
+
+.table-of-contents li.toc-hidden-item {
+    display: none;
+}
+
+.table-of-contents.toc-expanded li.toc-hidden-item {
+    display: list-item;
+}
+
+.toc-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 8px 18px;
+    background: #fff;
+    color: #c2410c;
+    border: 1.5px solid #fed7aa;
+    border-radius: 9999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toc-toggle-btn:hover {
+    background: #fff7ed;
+    border-color: #ea580c;
+}
+
 /* Content Sections */
 .content-section {
     width: 100% !important;
@@ -348,7 +414,20 @@ svg {
 .sidebar {
     width: 100%;
     min-width: 0;
+    align-self: stretch;
     box-sizing: border-box;
+}
+
+.sidebar-widget.sidebar-ad {
+    position: sticky !important;
+    top: 90px !important;
+    z-index: 10;
+}
+
+@media (max-width: 992px) {
+    .sidebar-widget.sidebar-ad {
+        position: static !important;
+    }
 }
 
 .sidebar-widget, .sidebar-card {

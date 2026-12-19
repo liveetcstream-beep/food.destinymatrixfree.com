@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Bite Bliss Kitchen - Modern Food & Recipe Design System
    ========================================================================== */
 
@@ -45,7 +45,7 @@ body {
     background-color: var(--bg-main);
     color: var(--text-primary);
     line-height: 1.65;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -1443,33 +1443,60 @@ img, video, iframe, table, pre {
 .sidebar-widget.sidebar-ad > div {
     display: block !important;
     width: 100% !important;
-    min-height: 90px !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 8px !important;
-    padding: 4px 0 !important;
+    min-height: 250px !important;
+    background: #faf9f7 !important;
+    border: 1px solid #f1ece7 !important;
+    border-radius: 10px !important;
+    padding: 8px 6px !important;
     box-sizing: border-box !important;
 }
 
-/* Hide static "Advertisement" label until the unit is actually filled */
+@media (min-width: 993px) {
+    .sidebar-widget.sidebar-ad > div {
+        min-height: 600px !important;
+    }
+}
+
+/* Sidebar 300x600 is desktop-only: hide on tablet/mobile so it doesn't push or overflow */
+@media (max-width: 992px) {
+    .sidebar-widget.sidebar-ad {
+        display: none !important;
+    }
+}
+
+/* Exact CLS min-height for 320x100 fixed grid / in-feed units */
+.ad-section.in-feed-ad .ad-wrapper,
+.ad-section:has(ins[data-ad-placement="home-grid"]) .ad-wrapper,
+.ad-section:has(ins[data-ad-placement="in-feed"]) .ad-wrapper {
+    min-height: 100px !important;
+}
+
+/* Exact CLS min-height for 300x250 in-content fixed units */
+.ad-section.in-article-ad .ad-wrapper {
+    min-height: 250px !important;
+    text-align: center !important;
+}
+
+@media (max-width: 767px) {
+    .ad-section .ad-wrapper,
+    .ad-section.ad-footer .ad-wrapper {
+        min-height: 100px !important;
+    }
+}
+
+/* Consistent AdSense-compliant "Advertisement" label on every ad unit */
 .ad-section .ad-placeholder,
+.ad-section .ad-label,
 .ad-section .ad-wrapper > div:first-child:not(.adsbygoogle),
 .sidebar-widget.sidebar-ad > div > div:first-child:not(.adsbygoogle) {
-    display: none !important;
-    color: #9ca3af !important;
+    display: block !important;
+    color: #78716c !important;
     font-size: 11px !important;
+    font-weight: 600 !important;
     margin-bottom: 6px !important;
     text-transform: uppercase !important;
     letter-spacing: 0.08em !important;
-}
-
-.ad-section.ad-filled .ad-placeholder,
-.ad-section.ad-filled .ad-wrapper > div:first-child:not(.adsbygoogle),
-.sidebar-widget.sidebar-ad.ad-filled > div > div:first-child:not(.adsbygoogle),
-.ad-section:has(ins.adsbygoogle[data-ad-status="filled"]) .ad-placeholder,
-.ad-section:has(ins.adsbygoogle[data-ad-status="filled"]) .ad-wrapper > div:first-child:not(.adsbygoogle),
-.sidebar-widget.sidebar-ad:has(ins.adsbygoogle[data-ad-status="filled"]) > div > div:first-child:not(.adsbygoogle) {
-    display: block !important;
+    text-align: center !important;
 }
 
 /* Instant zero-gap collapse when AdSense marks a slot unfilled or JS collapses it */
@@ -1487,25 +1514,38 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
     overflow: hidden !important;
 }
 
-/* Prevent Auto Ads from injecting banners inside header/nav above H1 */
+/* Prevent Auto Ads from injecting banners inside header/nav or above title/byline */
 header .google-auto-placed,
 .header .google-auto-placed,
 nav .google-auto-placed,
-.post-header .google-auto-placed {
+.post-header .google-auto-placed,
+.post-hero .google-auto-placed,
+.post-hero-container .google-auto-placed,
+.post-meta-bar .google-auto-placed {
     display: none !important;
 }
 
-/* Cap Mobile & Desktop Sticky Bottom Anchor height & prevent blurred backdrop */
-ins.adsbygoogle[data-anchor-status="displayed"],
-ins.adsbygoogle.adsbygoogle-noablate[data-anchor-status="displayed"] {
+/* Cap Mobile & Desktop Sticky Bottom Anchor height & eliminate blank-white flash */
+ins.adsbygoogle[data-anchor-status],
+ins.adsbygoogle.adsbygoogle-noablate[data-anchor-status],
+ins.adsbygoogle.adsbygoogle-noablate[style*="position: fixed"] {
     max-height: 100px !important;
+    overflow: hidden !important;
+    background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
 
+ins.adsbygoogle[data-anchor-status="ready-to-display"],
+ins.adsbygoogle[data-anchor-status="dismissed"] {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
 @media (max-width: 767px) {
-    ins.adsbygoogle[data-anchor-status="displayed"],
-    ins.adsbygoogle.adsbygoogle-noablate[data-anchor-status="displayed"] {
+    ins.adsbygoogle[data-anchor-status],
+    ins.adsbygoogle.adsbygoogle-noablate[data-anchor-status],
+    ins.adsbygoogle.adsbygoogle-noablate[style*="position: fixed"] {
         max-height: 75px !important;
     }
 }

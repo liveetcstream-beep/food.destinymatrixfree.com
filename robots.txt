@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /dashboard/
+Disallow: /admin/
 Allow: /
 
-Sitemap: https://recipes.bilalmania.com/sitemap.xml
+Sitemap: https://food.destinymatrixfree.com/sitemap.xml

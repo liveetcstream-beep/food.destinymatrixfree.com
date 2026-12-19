@@ -230,23 +230,95 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
+    // FULL TABLE OF CONTENTS + "SHOW ALL RECIPES" TOGGLE
+    // =========================================================================
+    (function initFullTOC() {
+        const tocBox = document.querySelector('.table-of-contents');
+        const mainContent = document.querySelector('.post-main-content');
+        if (!tocBox || !mainContent) return;
+
+        const recipeCards = Array.from(mainContent.querySelectorAll('.recipe-card'));
+        const tocList = tocBox.querySelector('ul');
+        if (!tocList || !recipeCards.length) return;
+
+        // If static TOC doesn't already list all recipe cards, build complete recipe list
+        const existingLinks = tocList.querySelectorAll('a').length;
+        if (existingLinks < recipeCards.length) {
+            const items = [];
+            recipeCards.forEach((card, idx) => {
+                if (!card.id) card.id = 'recipe-' + (idx + 1);
+                const heading = card.querySelector('h3, h2');
+                const title = heading ? heading.textContent.trim() : ('Recipe ' + (idx + 1));
+                items.push({ href: '#' + card.id, text: title });
+            });
+            if (document.getElementById('takeaways')) {
+                items.push({ href: '#takeaways', text: 'Essential Cooking & Grocery Takeaways' });
+            }
+            if (document.getElementById('faqs')) {
+                items.push({ href: '#faqs', text: 'Frequently Asked Questions' });
+            }
+            tocList.innerHTML = items.map((item, idx) =>
+                '<li' + (idx >= 10 ? ' class="toc-hidden-item"' : '') + '>' +
+                '<a href="' + item.href + '" style="color: #e65b3c; text-decoration: none; font-weight: 600;">' +
+                item.text.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+                '</a></li>'
+            ).join('');
+        } else {
+            // Mark items 11+ collapsible if static HTML already has all recipes
+            const lis = Array.from(tocList.querySelectorAll('li'));
+            lis.forEach((li, idx) => {
+                if (idx >= 10) li.classList.add('toc-hidden-item');
+            });
+        }
+
+        const hiddenCount = tocList.querySelectorAll('li.toc-hidden-item').length;
+        if (hiddenCount > 0 && !tocBox.querySelector('.toc-toggle-btn')) {
+            const totalRecipes = recipeCards.length;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'toc-toggle-btn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.textContent = 'Show all ' + totalRecipes + ' recipes ↓';
+            btn.addEventListener('click', () => {
+                const expanded = tocBox.classList.toggle('toc-expanded');
+                btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                btn.textContent = expanded ? 'Show fewer recipes ↑' : ('Show all ' + totalRecipes + ' recipes ↓');
+            });
+            tocBox.appendChild(btn);
+        }
+    })();
+
+    // =========================================================================
     // PINTEREST FOOD-BLOGGER ADSENSE MANAGER — LAZY LOAD, COLLAPSE & IN-FEED
     // =========================================================================
     (function initAdManager() {
         // Never run ads on dashboard, admin, login, or 404 pages
         if (/^\/(dashboard|admin|login|404)/i.test(window.location.pathname)) return;
 
-        // Inject 1 responsive in-feed ad after the 6th visible card on Homepage / Listing grids
+        // Central AdSense Display Slot Map (updated via scripts/apply-ad-slots.js)
+        const AD_SLOTS = {
+            belowToc: '6298794045',
+            inContent1: '6248953466',
+            inContent2: '3776691034',
+            sidebar: '7778669703',
+            aboveFooter: '8558081099',
+            homeTop: '6298794045',
+            homeGrid: '5083211452',
+            inFeed: '5083211452'
+        };
+
+        // Inject 1 responsive display in-feed ad after the 6th visible card on Homepage / Listing grids
         const grid = document.getElementById('allPostsGrid');
         if (grid && !grid.querySelector('.in-feed-ad')) {
             const cards = Array.from(grid.querySelectorAll('article.recipe-card'));
             if (cards.length >= 6) {
                 const inFeed = document.createElement('div');
                 inFeed.className = 'ad-section in-feed-ad';
+                inFeed.setAttribute('data-ad-placement', 'in-feed');
                 inFeed.innerHTML =
                     '<div class="ad-wrapper">' +
                     '<div class="ad-placeholder">Advertisement</div>' +
-                    '<ins class="adsbygoogle" style="display:block;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="8558081099" data-ad-format="auto" data-full-width-responsive="true" data-lazy-ad="1"></ins>' +
+                    '<ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px;" data-ad-client="ca-pub-5314498336592071" data-ad-slot="' + AD_SLOTS.inFeed + '" data-ad-placement="in-feed" data-lazy-ad="1"></ins>' +
                     '</div>';
                 cards[5].insertAdjacentElement('afterend', inFeed);
             }
@@ -254,6 +326,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const adUnits = Array.from(document.querySelectorAll('ins.adsbygoogle'));
         if (!adUnits.length) return;
+
+        // Ensure every ad wrapper carries a clear AdSense-compliant "Advertisement" label
+        adUnits.forEach((ins) => {
+            const wrapper = ins.closest('.ad-wrapper') || ins.parentElement;
+            if (wrapper && !wrapper.querySelector('.ad-placeholder, .ad-label')) {
+                const firstChild = wrapper.firstElementChild;
+                if (!firstChild || firstChild === ins || !/advertisement/i.test(firstChild.textContent || '')) {
+                    const lbl = document.createElement('div');
+                    lbl.className = 'ad-placeholder';
+                    lbl.textContent = 'Advertisement';
+                    wrapper.insertBefore(lbl, ins);
+                }
+            }
+        });
 
         function getContainer(ins) {
             return ins.closest('.ad-section, .sidebar-ad') || ins.parentElement;

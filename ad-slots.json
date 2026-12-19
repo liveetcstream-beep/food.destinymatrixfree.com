@@ -1,0 +1,40 @@
+{
+  "_comment": "Exact AdSense placement mapping (ca-pub-5314498336592071). Run: node scripts/apply-ad-slots.js",
+  "belowToc": {
+    "slot": "6298794045",
+    "responsive": true
+  },
+  "inContent1": {
+    "slot": "6248953466",
+    "width": 300,
+    "height": 250
+  },
+  "inContent2": {
+    "slot": "3776691034",
+    "width": 300,
+    "height": 250
+  },
+  "sidebar": {
+    "slot": "7778669703",
+    "width": 300,
+    "height": 600
+  },
+  "aboveFooter": {
+    "slot": "8558081099",
+    "responsive": true
+  },
+  "homeTop": {
+    "slot": "6298794045",
+    "responsive": true
+  },
+  "homeGrid": {
+    "slot": "5083211452",
+    "width": 320,
+    "height": 100
+  },
+  "inFeed": {
+    "slot": "5083211452",
+    "width": 320,
+    "height": 100
+  }
+}
