@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     // PINTEREST FOOD-BLOGGER ADSENSE MANAGER — LAZY LOAD, COLLAPSE & IN-FEED
     // =========================================================================
-    (function initAdManager() {
+    (function initAdManager() { if (location.hostname!=="food.destinymatrixfree.com"&&location.hostname!=="www.food.destinymatrixfree.com") return;
         // Never run ads on dashboard, admin, login, or 404 pages
         if (/^\/(dashboard|admin|login|404)/i.test(window.location.pathname)) return;
 
