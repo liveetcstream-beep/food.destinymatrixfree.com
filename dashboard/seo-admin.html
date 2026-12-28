@@ -1158,6 +1158,10 @@
                     return;
                 }
 
+                const rawSlugVal = (document.getElementById('urlSlug')?.value || document.getElementById('articleTitle')?.value || '').trim();
+                const currentPostSlug = rawSlugVal.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '') || ('recipe-' + Date.now());
+                const existingCount = uploadedImages.length;
+
                 const newImages = [];
                 for (let i = 0; i < uniqueFiles.length; i++) {
                     const file = uniqueFiles[i];
@@ -1170,13 +1174,20 @@
                         reader.readAsDataURL(file);
                     });
 
+                    const extMatch = file.name.match(/\.[^/.]+$/);
+                    const ext = extMatch ? extMatch[0].toLowerCase() : '.jpg';
+                    const numStr = String(existingCount + i + 1).padStart(2, '0');
+                    const safeUniqueName = file.name.toLowerCase().startsWith(currentPostSlug + '-')
+                        ? file.name
+                        : `${currentPostSlug}-${numStr}${ext}`;
+
                     const cleanBaseName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ').trim();
-                    const altText = cleanBaseName.replace(/\b\w/g, l => l.toUpperCase());
+                    const altText = (/^\d+$/.test(cleanBaseName) ? currentPostSlug.replace(/-/g, ' ') + ' ' + numStr : cleanBaseName).replace(/\b\w/g, l => l.toUpperCase());
 
                     newImages.push({
-                        url: '/assets/images/' + file.name,
+                        url: '/assets/images/' + safeUniqueName,
                         previewUrl: dataUrl,
-                        name: file.name,
+                        name: safeUniqueName,
                         alt: altText
                     });
                 }
@@ -3822,7 +3833,7 @@ ${tocItemsHTML}
         // INTEGRATE ARTICLE INTO LISTINGS (INDEX.HTML, POSTS.HTML, SIT      async function integrateArticleIntoListings(token, slug, title, articleData) {
         const owner = 'liveetcstream-beep';
         const repo = 'food.destinymatrixfree.com';
-        co = 'https://food.destinymatrixfree.com';
+        const siteUrl = 'https://food.destinymatrixfree.com';
 
         const categorySlug = (articleData.category || 'holiday-seasonal').toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const categoryBadge = articleData.category || 'Holiday & Seasonal';
@@ -3830,13 +3841,13 @@ ${tocItemsHTML}
         let featuredImgSrc = articleData.featuredImage || (articleData.images && articleData.images[0] ? articleData.images[0].url : '') || '';
         if (!featuredImgSrc.startsWith('http') && !featuredImgSrc.startsWith('/')) {
             featuredImgSrc = '/assets/images/' + featuredImgSrc;
-        } else if (featuredImgSrc.startsWith('/') ImgSrc.startsWith('/assets/images/')) {
+        } else if (featuredImgSrc.startsWith('/') && !featuredImgSrc.startsWith('/assets/images/')) {
             featuredImgSrc = '/assets/images/' + featuredImgSrc.replace(/^\//, '');
         }
         const fullImgUrl = featuredImgSrc.startsWith('http') ? featuredImgSrc : (siteUrl + featuredImgSrc);
 
         const safeTitle = (title || 'Delicious Recipe').replace(/"/g, '&quot;');
-        cerpt = articleData.seoDescription || articleData.metaDescription || (articleData.htmlContent ? articleData.htmlContent.replace(/<[^>]*>/g, ' ').substring(0, 150) : '');
+        const rawExcerpt = articleData.seoDescription || articleData.metaDescription || (articleData.htmlContent ? articleData.htmlContent.replace(/<[^>]*>/g, ' ').substring(0, 150) : '');
         const cleanExcerpt = rawExcerpt.replace(/"/g, '&quot;').trim() + '...';
 
         const dateFormatted = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(new Date());
