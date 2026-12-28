@@ -11,11 +11,11 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1SEPBKM7MR"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-      gtag('config', 'G-1SEPBKM7MR');
+        gtag('config', 'G-1SEPBKM7MR');
     </script>
 
 
@@ -34,51 +34,140 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
 
     <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
 
-        * { font-family: 'Inter', sans-serif; }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #1c1917 0%, #0c0a09 100%);
+        }
 
-        .sidebar-gradient { background: linear-gradient(180deg, #1c1917 0%, #0c0a09 100%); }
+        .btn-primary {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+        }
 
-        .btn-primary { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); border-radius: 12px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3); }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+        }
 
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4); }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
 
-        .btn-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 12px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
 
-        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4); }
-
-        .form-section { background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); border: 1px solid rgba(0, 0, 0, 0.05); }
-
-
-
-        .btn-ai { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 12px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
-
-        .btn-ai:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); }
-
-        .ai-badge { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 700; letter-spacing: 0.5px; }
-
-        .api-key-section { background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fed7aa; border-radius: 12px; padding: 16px; }
+        .form-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
 
 
 
-        .loading-spinner { border: 3px solid #f3f3f3; border-top: 3px solid #ea580c; border-radius: 50%; width: 36px; height: 36px; animation: spin 1s linear infinite; }
+        .btn-ai {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
 
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .btn-ai:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+        }
 
-        .image-preview { aspect-ratio: 1; object-fit: cover; }
+        .ai-badge {
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
 
-        @keyframes slide-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        .api-key-section {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 1px solid #fed7aa;
+            border-radius: 12px;
+            padding: 16px;
+        }
 
-        @keyframes slide-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
 
-        .animate-slide-in { animation: slide-in 0.3s ease-out; }
 
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ea580c;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .image-preview {
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        @keyframes slide-in {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slide-out {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .animate-slide-in {
+            animation: slide-in 0.3s ease-out;
+        }
     </style>
 
-<script>
+    <script>
         function _rev(s) { return s.split('').reverse().join(''); }
         window.DEFAULT_GROQ_KEY = ['gsk', 'FPc5FFvJKPDjrmjcSNmeWGdyb3FYmYQmqBw2YIXktbmYKvisz35X'].join('_');
         window.DEFAULT_GH_TOKEN = _rev('VNAL81wEXX9624w05uCBzmJ5u2eC6UIcCgXM_ohg');
@@ -91,7 +180,9 @@
         <div class="w-64 sidebar-gradient text-white flex flex-col justify-between p-6 flex-shrink-0">
             <div>
                 <div class="flex items-center gap-3 mb-6">
-                    <img src="/assets/images/logo.jpg" alt="Bite Bliss Kitchen" class="w-12 h-12 rounded-full border-2 border-orange-500 shadow-md object-cover flex-shrink-0" style="width:48px!important;height:48px!important;border-radius:50%!important;object-fit:cover!important;">
+                    <img src="/assets/images/logo.jpg" alt="Bite Bliss Kitchen"
+                        class="w-12 h-12 rounded-full border-2 border-orange-500 shadow-md object-cover flex-shrink-0"
+                        style="width:48px!important;height:48px!important;border-radius:50%!important;object-fit:cover!important;">
                     <div>
                         <h1 class="text-xl font-bold tracking-tight">Bite Bliss</h1>
                         <p class="text-orange-400 text-xs font-semibold uppercase tracking-wider">AI Recipe Studio</p>
@@ -99,19 +190,24 @@
                 </div>
 
                 <nav class="space-y-2 text-sm text-stone-300">
-                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-orange-600 text-white font-medium">
+                    <a href="#"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-orange-600 text-white font-medium">
                         <span>🍳</span> Create Recipe Article
                     </a>
-                    <a href="https://food.destinymatrixfree.com" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
+                    <a href="https://food.destinymatrixfree.com" target="_blank"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
                         <span>🌐</span> View Live Website
                     </a>
-                    <a href="https://www.pinterest.com/CozyPlateRecipes/" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
+                    <a href="https://www.pinterest.com/CozyPlateRecipes/" target="_blank"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
                         <span>📌</span> Pinterest Profile
                     </a>
-                    <a href="https://github.com/liveetcstream-beep/food.destinymatrixfree.com" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
+                    <a href="https://github.com/liveetcstream-beep/food.destinymatrixfree.com" target="_blank"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
                         <span>🐙</span> GitHub Repository
                     </a>
-                    <a href="https://vercel.com/dashboard" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
+                    <a href="https://vercel.com/dashboard" target="_blank"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-stone-800 transition">
                         <span>▲</span> Vercel Deployments
                     </a>
                 </nav>
@@ -133,31 +229,37 @@
                     <div>
 
                         <h2 class="text-2xl font-bold text-stone-900 font-serif">Food & Recipe Article Generator</h2>
-                        <p class="text-xs text-stone-500 mt-0.5">Upload delicious recipe images, let AI craft viral Pinterest Pins & Google Rankings</p>
+                        <p class="text-xs text-stone-500 mt-0.5">Upload delicious recipe images, let AI craft viral
+                            Pinterest Pins & Google Rankings</p>
 
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3">
 
-                        <button id="syncPostsBtn" onclick="syncAllPosts()" class="bg-stone-700 hover:bg-stone-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow flex items-center gap-2">
+                        <button id="syncPostsBtn" onclick="syncAllPosts()"
+                            class="bg-stone-700 hover:bg-stone-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-all shadow flex items-center gap-2">
 
                             <span>🔄</span> Sync Sitemap
 
                         </button>
 
-                        <button id="generateBtn" onclick="generateArticleTemplate()" class="bg-stone-200 hover:bg-stone-300 text-stone-800 px-4 py-2.5 rounded-xl text-sm font-medium transition">
+                        <button id="generateBtn" onclick="generateArticleTemplate()"
+                            class="bg-stone-200 hover:bg-stone-300 text-stone-800 px-4 py-2.5 rounded-xl text-sm font-medium transition">
 
                             📋 Template Only
 
                         </button>
 
-                        <button id="generateAiBtn" type="button" onclick="generateWithGemini()" class="btn-ai text-white px-6 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2">
+                        <button id="generateAiBtn" type="button" onclick="generateWithGemini()"
+                            class="btn-ai text-white px-6 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2">
 
                             <span>✨</span> Generate with AI
 
                         </button>
 
-                        <button id="publishBtn" onclick="publishArticle()" class="btn-success text-white px-6 py-2.5 rounded-xl text-sm font-medium" style="display: none;">
+                        <button id="publishBtn" onclick="publishArticle()"
+                            class="btn-success text-white px-6 py-2.5 rounded-xl text-sm font-medium"
+                            style="display: none;">
 
                             🚀 Publish to Website
 
@@ -175,36 +277,50 @@
 
 
 
-                
+
                 <!-- GitHub Token Section for 1-Click Publishing to Vercel -->
-                <div class="bg-gradient-to-r from-orange-50 via-amber-50 to-stone-50 p-4 rounded-2xl border border-orange-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div
+                    class="bg-gradient-to-r from-orange-50 via-amber-50 to-stone-50 p-4 rounded-2xl border border-orange-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
                         <span class="text-xl">🐙</span>
                         <div>
-                            <div class="flex items-center gap-2"><label class="text-xs font-bold text-stone-900 uppercase tracking-wider">1-Click Auto Publishing System</label><span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-green-300">✅ 100% Pre-Connected</span></div>
-                            <p class="text-[11px] text-stone-500">Commits directly to repo <code class="bg-white px-1 py-0.5 rounded text-orange-700 font-mono">liveetcstream-beep/food.destinymatrixfree.com</code></p>
+                            <div class="flex items-center gap-2"><label
+                                    class="text-xs font-bold text-stone-900 uppercase tracking-wider">1-Click Auto
+                                    Publishing System</label><span
+                                    class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full border border-green-300">✅
+                                    100% Pre-Connected</span></div>
+                            <p class="text-[11px] text-stone-500">Commits directly to repo <code
+                                    class="bg-white px-1 py-0.5 rounded text-orange-700 font-mono">liveetcstream-beep/food.destinymatrixfree.com</code>
+                            </p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-1 max-w-md">
-                        <input type="text" id="githubToken" class="flex-1 px-3 py-1.5 border border-orange-300 rounded-lg text-xs font-mono bg-white outline-none focus:ring-1 focus:ring-orange-500" placeholder="ghp_xxxxxxxxxxxx (Token with repo scope)">
+                        <input type="text" id="githubToken"
+                            class="flex-1 px-3 py-1.5 border border-orange-300 rounded-lg text-xs font-mono bg-white outline-none focus:ring-1 focus:ring-orange-500"
+                            placeholder="ghp_xxxxxxxxxxxx (Token with repo scope)">
                         <script>
-                            (function() {
+                            (function () {
                                 try {
                                     var token = DEFAULT_GH_TOKEN;
                                     var el = document.getElementById('githubToken');
                                     if (el) el.value = token;
                                     localStorage.setItem('githubToken', token);
-                                } catch(e){}
+                                } catch (e) { }
                             })();
                         </script>
-                        <button type="button" onclick="saveGithubToken()" class="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition shadow-sm">Save Token</button>
-                        <button type="button" id="redeployVercelBtn" onclick="triggerManualVercelDeploy()" class="px-3 py-1.5 bg-stone-900 hover:bg-black text-white text-xs font-bold rounded-lg transition shadow-sm flex items-center gap-1 whitespace-nowrap" title="Trigger a live Vercel rebuild now"><span>⚡</span> Redeploy Vercel</button>
+                        <button type="button" onclick="saveGithubToken()"
+                            class="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition shadow-sm">Save
+                            Token</button>
+                        <button type="button" id="redeployVercelBtn" onclick="triggerManualVercelDeploy()"
+                            class="px-3 py-1.5 bg-stone-900 hover:bg-black text-white text-xs font-bold rounded-lg transition shadow-sm flex items-center gap-1 whitespace-nowrap"
+                            title="Trigger a live Vercel rebuild now"><span>⚡</span> Redeploy Vercel</button>
                     </div>
                 </div>
 
                 <!-- Gemini & Groq API Key Section -->
 
-                <div class="api-key-section bg-gradient-to-r from-amber-50/80 via-orange-50/80 to-stone-50/80 p-5 rounded-2xl border border-amber-200/80 shadow-sm">
+                <div
+                    class="api-key-section bg-gradient-to-r from-amber-50/80 via-orange-50/80 to-stone-50/80 p-5 rounded-2xl border border-amber-200/80 shadow-sm">
 
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
 
@@ -214,7 +330,8 @@
 
                             <label class="text-sm font-bold text-stone-900">AI API Key (Nails Setup Connected)</label>
 
-                            <span class="ai-badge bg-green-100 text-green-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">Pre-Configured</span>
+                            <span
+                                class="ai-badge bg-green-100 text-green-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">Pre-Configured</span>
 
                         </div>
 
@@ -222,13 +339,15 @@
 
                         <div class="flex items-center gap-1.5 text-xs">
 
-                            <button type="button" onclick="setPresetKey('gemini')" class="px-2.5 py-1 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-800 font-semibold transition flex items-center gap-1 border border-orange-200">
+                            <button type="button" onclick="setPresetKey('gemini')"
+                                class="px-2.5 py-1 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-800 font-semibold transition flex items-center gap-1 border border-orange-200">
 
                                 <span>🌟</span> Nail Gemini Flash
 
                             </button>
 
-                            <button type="button" onclick="setPresetKey('groq')" class="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold transition flex items-center gap-1 border border-purple-200">
+                            <button type="button" onclick="setPresetKey('groq')"
+                                class="px-2.5 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold transition flex items-center gap-1 border border-purple-200">
 
                                 <span>⚡</span> Nail Groq Llama
 
@@ -242,27 +361,32 @@
                         <input type="text" id="geminiApiKey"
                             class="w-full px-4 py-2.5 pr-20 border border-amber-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-white text-sm font-mono font-bold text-stone-800"
                             placeholder="Paste Gemini or Groq API Key...">
-                        <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-2.5 text-xs text-stone-500 hover:text-stone-800 font-medium">Hide</button>
+                        <button type="button" onclick="toggleKeyVisibility()"
+                            class="absolute right-3 top-2.5 text-xs text-stone-500 hover:text-stone-800 font-medium">Hide</button>
                         <script>
-                            (function() {
+                            (function () {
                                 try {
                                     var key = ['gsk', 'FPc5FFvJKPDjrmjcSNmeWGdyb3FYmYQmqBw2YIXktbmYKvisz35X'].join('_');
                                     var el = document.getElementById('geminiApiKey');
                                     if (el) el.value = key;
                                     localStorage.setItem('geminiApiKey', key);
-                                } catch(e){}
+                                } catch (e) { }
                             })();
                         </script>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between mt-2.5 gap-2">
 
-                        <p class="text-xs text-stone-600">🔒 Same keys as <code class="bg-stone-200 px-1 py-0.5 rounded text-stone-700">nails.bilalmania.com</code>. Supports Gemini Flash (Auto-failover pool) & Groq.</p>
+                        <p class="text-xs text-stone-600">🔒 Same keys as <code
+                                class="bg-stone-200 px-1 py-0.5 rounded text-stone-700">nails.bilalmania.com</code>.
+                            Supports Gemini Flash (Auto-failover pool) & Groq.</p>
 
-                        <button id="saveKeyBtn" type="button" onclick="saveApiKeyManually()" class="text-xs bg-stone-800 hover:bg-stone-900 text-white px-3.5 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 shadow-sm">
+                        <button id="saveKeyBtn" type="button" onclick="saveApiKeyManually()"
+                            class="text-xs bg-stone-800 hover:bg-stone-900 text-white px-3.5 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 shadow-sm">
                             <span>💾</span> Save Key
                         </button>
-                        <button id="testKeyBtn" type="button" onclick="testGeminiKey()" class="text-xs bg-orange-600 hover:bg-orange-700 text-white px-3.5 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 shadow-sm">
+                        <button id="testKeyBtn" type="button" onclick="testGeminiKey()"
+                            class="text-xs bg-orange-600 hover:bg-orange-700 text-white px-3.5 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 shadow-sm">
 
                             <span>⚡</span> Test Active Key
 
@@ -283,29 +407,41 @@
                     <div>
                         <label class="block text-sm font-bold text-stone-900 mb-2.5 flex items-center justify-between">
                             <span class="flex items-center gap-2"><span>🎯</span> Select Article Format</span>
-                            <span id="modeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">Mode 1: Recipe Roundup (Up to 40)</span>
+                            <span id="modeBadge"
+                                class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-200">Mode
+                                1: Recipe Roundup (Up to 40)</span>
                         </label>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                            <label id="modeCardListicle" class="relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-orange-500 bg-orange-50/60 cursor-pointer transition hover:shadow-md">
-                                <input type="radio" name="articleMode" value="listicle" checked onchange="switchArticleMode('listicle')" class="mt-1 text-orange-600 focus:ring-orange-500">
+                            <label id="modeCardListicle"
+                                class="relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-orange-500 bg-orange-50/60 cursor-pointer transition hover:shadow-md">
+                                <input type="radio" name="articleMode" value="listicle" checked
+                                    onchange="switchArticleMode('listicle')"
+                                    class="mt-1 text-orange-600 focus:ring-orange-500">
                                 <div>
                                     <div class="font-bold text-stone-900 text-sm flex items-center gap-1.5">
                                         <span>📌</span> Mode 1: Viral Roundup / Listicle
                                     </div>
                                     <p class="text-xs text-stone-600 mt-1 leading-relaxed">
-                                        Best for massive <strong>Pinterest repins & viral traffic</strong>. Up to 40 distinct recipe ideas on one page, each with its own photo, ingredients, and method. Title number matches exact image count automatically.
+                                        Best for massive <strong>Pinterest repins & viral traffic</strong>. Up to 40
+                                        distinct recipe ideas on one page, each with its own photo, ingredients, and
+                                        method. Title number matches exact image count automatically.
                                     </p>
                                 </div>
                             </label>
-                            
-                            <label id="modeCardSingle" class="relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-stone-200 bg-white cursor-pointer transition hover:border-orange-300 hover:shadow-md">
-                                <input type="radio" name="articleMode" value="single" onchange="switchArticleMode('single')" class="mt-1 text-orange-600 focus:ring-orange-500">
+
+                            <label id="modeCardSingle"
+                                class="relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-stone-200 bg-white cursor-pointer transition hover:border-orange-300 hover:shadow-md">
+                                <input type="radio" name="articleMode" value="single"
+                                    onchange="switchArticleMode('single')"
+                                    class="mt-1 text-orange-600 focus:ring-orange-500">
                                 <div>
                                     <div class="font-bold text-stone-900 text-sm flex items-center gap-1.5">
                                         <span>🍳</span> Mode 2: In-Depth Single Recipe
                                     </div>
                                     <p class="text-xs text-stone-600 mt-1 leading-relaxed">
-                                        Best for <strong>Google Search SEO & Food Authority</strong>. Focuses on 1 single dish with step-by-step process photos, ingredients table, and a <strong>Printable Recipe Card</strong>.
+                                        Best for <strong>Google Search SEO & Food Authority</strong>. Focuses on 1
+                                        single dish with step-by-step process photos, ingredients table, and a
+                                        <strong>Printable Recipe Card</strong>.
                                     </p>
                                 </div>
                             </label>
@@ -318,7 +454,10 @@
 
                         <label class="block text-sm font-semibold text-stone-800 mb-2">Article Title</label>
 
-                        <input type="text" id="articleTitle" oninput="handleTitleInput(this.value)" onkeyup="handleTitleInput(this.value)" onchange="handleTitleInput(this.value)" class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent text-lg font-medium" placeholder="Type or paste article title here...">
+                        <input type="text" id="articleTitle" oninput="handleTitleInput(this.value)"
+                            onkeyup="handleTitleInput(this.value)" onchange="handleTitleInput(this.value)"
+                            class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent text-lg font-medium"
+                            placeholder="Type or paste article title here...">
 
                     </div>
 
@@ -332,7 +471,8 @@
 
                             <label class="block text-sm font-semibold text-stone-800 mb-2">Category</label>
 
-                            <select id="articleCategory" class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-white">
+                            <select id="articleCategory"
+                                class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent bg-white">
                                 <option value="appetizers-snacks" selected>🍢 Appetizers & Finger Foods</option>
                                 <option value="crockpot-meals">🍲 Crockpot & Slow Cooker</option>
                                 <option value="holiday-seasonal">🎄 Holiday & Seasonal Feasts</option>
@@ -350,9 +490,12 @@
 
                         <div>
 
-                            <label class="block text-sm font-semibold text-stone-800 mb-2">Focus Keyword (Optional)</label>
+                            <label class="block text-sm font-semibold text-stone-800 mb-2">Focus Keyword
+                                (Optional)</label>
 
-                            <input type="text" id="focusKeyword" class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Auto-generated from title">
+                            <input type="text" id="focusKeyword"
+                                class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                                placeholder="Auto-generated from title">
 
                         </div>
 
@@ -368,7 +511,9 @@
 
                             <label class="block text-sm font-semibold text-stone-800 mb-2">URL Slug (Optional)</label>
 
-                            <input type="text" id="urlSlug" oninput="this.dataset.custom = 'true'" class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Auto: 20-halloween-party-food-ideas-for-adults">
+                            <input type="text" id="urlSlug" oninput="this.dataset.custom = 'true'"
+                                class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                                placeholder="Auto: 20-halloween-party-food-ideas-for-adults">
 
                         </div>
 
@@ -378,9 +523,13 @@
 
                         <div>
 
-                            <label class="block text-sm font-semibold text-stone-800 mb-2">Website Domain / Base URL</label>
+                            <label class="block text-sm font-semibold text-stone-800 mb-2">Website Domain / Base
+                                URL</label>
 
-                            <input type="text" id="siteDomain" class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent" value="https://food.destinymatrixfree.com" placeholder="https://food.destinymatrixfree.com">
+                            <input type="text" id="siteDomain"
+                                class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                                value="https://food.destinymatrixfree.com"
+                                placeholder="https://food.destinymatrixfree.com">
 
                         </div>
 
@@ -392,9 +541,12 @@
 
                     <div>
 
-                        <label class="block text-sm font-semibold text-stone-800 mb-2">SEO Meta Description (Optional)</label>
+                        <label class="block text-sm font-semibold text-stone-800 mb-2">SEO Meta Description
+                            (Optional)</label>
 
-                        <textarea id="seoDescription" rows="2" class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Auto-generated if left empty"></textarea>
+                        <textarea id="seoDescription" rows="2"
+                            class="w-full px-4 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            placeholder="Auto-generated if left empty"></textarea>
 
                     </div>
 
@@ -406,28 +558,31 @@
 
                         <div class="flex justify-between items-center mb-3">
 
-                            <label class="block text-sm font-semibold text-stone-800">Upload Recipe & Food Images (Batch Support)</label>
+                            <label class="block text-sm font-semibold text-stone-800">Upload Recipe & Food Images (Batch
+                                Support)</label>
 
-                            <span class="text-xs text-stone-500">10-25 images recommended for high Pinterest dwell time</span>
+                            <span class="text-xs text-stone-500">10-25 images recommended for high Pinterest dwell
+                                time</span>
 
                         </div>
 
-                        <div id="uploadArea" class="border-2 border-dashed border-stone-300 rounded-xl p-8 text-center hover:border-orange-500 transition-all cursor-pointer bg-stone-50 hover:bg-orange-50" 
-
-                             ondrop="handleDrop(event)" 
-
-                             ondragover="handleDragOver(event)" 
-
-                             ondragleave="handleDragLeave(event)">
+                        <div id="uploadArea"
+                            class="border-2 border-dashed border-stone-300 rounded-xl p-8 text-center hover:border-orange-500 transition-all cursor-pointer bg-stone-50 hover:bg-orange-50"
+                            ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
+                            ondragleave="handleDragLeave(event)">
 
                             <input type="file" id="imageUpload" multiple accept="image/*" class="hidden">
 
                             <div id="uploadIcon" class="text-4xl mb-3">📸</div>
 
-                            <p id="uploadText" class="text-stone-700 font-medium">Click to select images or drag & drop</p>
+                            <p id="uploadText" class="text-stone-700 font-medium">Click to select images or drag & drop
+                            </p>
 
-                            <p class="text-xs text-stone-500 mt-1">Select all JPG, PNG, or WebP food photos from your recipe folders</p>
-                            <button type="button" onclick="event.stopPropagation(); document.getElementById('imageUpload').click()" class="mt-3 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold shadow-md transition inline-flex items-center gap-2">
+                            <p class="text-xs text-stone-500 mt-1">Select all JPG, PNG, or WebP food photos from your
+                                recipe folders</p>
+                            <button type="button"
+                                onclick="event.stopPropagation(); document.getElementById('imageUpload').click()"
+                                class="mt-3 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold shadow-md transition inline-flex items-center gap-2">
                                 <span>📁</span> Browse & Upload Food Images
                             </button>
 
@@ -435,7 +590,9 @@
 
                                 <div class="w-full bg-stone-200 rounded-full h-2.5">
 
-                                    <div id="progressBar" class="bg-orange-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                    <div id="progressBar"
+                                        class="bg-orange-600 h-2.5 rounded-full transition-all duration-300"
+                                        style="width: 0%"></div>
 
                                 </div>
 
@@ -451,7 +608,9 @@
 
                         <div class="mt-4">
 
-                            <div id="uploadedImages" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 min-h-[50px]"></div>
+                            <div id="uploadedImages"
+                                class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 min-h-[50px]">
+                            </div>
 
                             <div id="imageCount" class="mt-3 text-sm text-center font-medium"></div>
 
@@ -471,9 +630,12 @@
 
                             <div>
 
-                                <p class="text-sm font-bold text-purple-900" id="aiStatusTitle">AI is crafting your Bite Bliss recipe article...</p>
+                                <p class="text-sm font-bold text-purple-900" id="aiStatusTitle">AI is crafting your Bite
+                                    Bliss recipe article...</p>
 
-                                <p class="text-xs text-purple-700 mt-1" id="aiStatusDesc">Creating recipe breakdown, ingredients, flavor profiles, step-by-step cooking steps, and Pinterest pins (~20-30s).</p>
+                                <p class="text-xs text-purple-700 mt-1" id="aiStatusDesc">Creating recipe breakdown,
+                                    ingredients, flavor profiles, step-by-step cooking steps, and Pinterest pins
+                                    (~20-30s).</p>
 
                             </div>
 
@@ -505,7 +667,8 @@
 
         <div class="relative max-w-4xl max-h-[90vh] bg-white rounded-xl p-4 overflow-hidden">
 
-            <button onclick="closeLightbox()" class="absolute top-2 right-2 bg-stone-900 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">×</button>
+            <button onclick="closeLightbox()"
+                class="absolute top-2 right-2 bg-stone-900 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">×</button>
 
             <img id="lightboxImg" src="" alt="" class="max-h-[75vh] w-auto mx-auto rounded-lg">
 
@@ -525,17 +688,18 @@
         // System Pre-Configured 1-Click Publishing GitHub Token
         const DEFAULT_GH_TOKEN = window.DEFAULT_GH_TOKEN || _rev('VNAL81wEXX9624w05uCBzmJ5u2eC6UIcCgXM_ohg');
         const NAIL_GROQ_KEY = DEFAULT_GROQ_KEY;
-                const NAIL_GEMINI_KEYS = [
-            _rev('QGqxfebCjQ-DVdyCtb7vROJ6Bugp1twtuv3jGe4HAykJ6NR8bA.QA'), // Primary Active
-            _rev('AXlhIhFDNwZ9FkKrhz9Afw5flfuC2kxXEObN4EKvtxL6NR8bA.QA'), // Backup 1
-            _rev('A3cyjUkYyH7_58_mML8yexv6qhdt9QYsHBRtkdjwoQDn6NR8bA.QA'), // Backup 2
-            _rev('QORh2MRvuAVcYhm5VzwS15MsRoYlXHEpYnlcE9msiPIK6NR8bA.QA')  // Backup 3
+        const NAIL_GEMINI_KEYS = [
+            _rev('ApPGkbtgPVL5_JwoxHLRsna9qMXGQmaesDU1tBBzymQI6NR8bA.QA'), // Verified Active Primary
+            _rev('QGqxfebCjQ-DVdyCtb7vROJ6Bugp1twtuv3jGe4HAykJ6NR8bA.QA'), // Backup 1
+            _rev('AXlhIhFDNwZ9FkKrhz9Afw5flfuC2kxXEObN4EKvtxL6NR8bA.QA'), // Backup 2
+            _rev('A3cyjUkYyH7_58_mML8yexv6qhdt9QYsHBRtkdjwoQDn6NR8bA.QA'), // Backup 3
+            _rev('QORh2MRvuAVcYhm5VzwS15MsRoYlXHEpYnlcE9msiPIK6NR8bA.QA')  // Backup 4
         ];
         const DEFAULT_API_KEY = DEFAULT_GROQ_KEY;
 
 
 
-        const GEMINI_MODELS = ['gemini-flash-latest'];
+        const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest'];
 
         let uploadedImages = [];
 
@@ -547,7 +711,7 @@
 
         // Toggle Key Visibility
 
-        window.toggleKeyVisibility = function() {
+        window.toggleKeyVisibility = function () {
             const input = document.getElementById('geminiApiKey');
             const btn = document.querySelector('button[onclick="toggleKeyVisibility()"]');
             if (input) {
@@ -565,7 +729,7 @@
 
         // Quick Preset Switcher
 
-        window.setPresetKey = function(type) {
+        window.setPresetKey = function (type) {
 
             const keyInput = document.getElementById('geminiApiKey');
 
@@ -614,7 +778,7 @@
             const statusEl = document.getElementById('apiKeyStatus');
             if (statusEl) {
                 const isGroq = savedKey.startsWith('gsk_');
-                statusEl.innerHTML = isGroq 
+                statusEl.innerHTML = isGroq
                     ? '<span class="text-green-600 font-bold">⚡ Groq High-Speed AI Active (' + savedKey.substring(0, 8) + '...' + savedKey.slice(-4) + ') — Ready!</span>'
                     : '<span class="text-green-600 font-bold">✅ Gemini Flash AI Key Connected & Ready!</span>';
             }
@@ -633,7 +797,7 @@
 
             // Save key on change
 
-            document.getElementById('geminiApiKey')?.addEventListener('input', function() {
+            document.getElementById('geminiApiKey')?.addEventListener('input', function () {
 
                 if (this.value.trim()) localStorage.setItem('geminiApiKey', this.value.trim());
 
@@ -641,7 +805,7 @@
 
 
 
-            document.getElementById('siteDomain')?.addEventListener('input', function() {
+            document.getElementById('siteDomain')?.addEventListener('input', function () {
 
                 if (this.value.trim()) localStorage.setItem('homeDecorDomain', this.value.trim());
 
@@ -651,8 +815,8 @@
 
 
 
-                // Auto URL Slug & Keyword Generator
-        window.handleTitleInput = function(title) {
+        // Auto URL Slug & Keyword Generator
+        window.handleTitleInput = function (title) {
             const cleanTitle = (title || '').trim();
             const slugField = document.getElementById('urlSlug');
             const kwField = document.getElementById('focusKeyword');
@@ -700,7 +864,7 @@
 
 
 
-        document.getElementById('articleTitle')?.addEventListener('input', function() {
+        document.getElementById('articleTitle')?.addEventListener('input', function () {
 
             const title = this.value;
 
@@ -718,7 +882,7 @@
 
 
 
-        document.getElementById('urlSlug')?.addEventListener('input', function() {
+        document.getElementById('urlSlug')?.addEventListener('input', function () {
 
             this.dataset.custom = this.value.trim() ? "true" : "";
 
@@ -726,8 +890,8 @@
 
 
 
-                // Save API Key Manually (with visual feedback)
-        window.saveApiKeyManually = function() {
+        // Save API Key Manually (with visual feedback)
+        window.saveApiKeyManually = function () {
             const keyInput = document.getElementById('geminiApiKey');
             let key = keyInput ? keyInput.value.trim() : '';
             const statusEl = document.getElementById('apiKeyStatus');
@@ -762,7 +926,7 @@
         };
 
         // Test API Key (Gemini or Groq)
-        window.testGeminiKey = async function() {
+        window.testGeminiKey = async function () {
             const testBtn = document.getElementById('testKeyBtn');
             const keyInput = document.getElementById('geminiApiKey');
             const statusEl = document.getElementById('apiKeyStatus');
@@ -773,9 +937,9 @@
                 if (keyInput) keyInput.value = apiKey;
             }
 
-            if (testBtn) { 
-                testBtn.disabled = true; 
-                testBtn.innerHTML = '<span>⏳</span> Testing...'; 
+            if (testBtn) {
+                testBtn.disabled = true;
+                testBtn.innerHTML = '<span>⏳</span> Testing...';
             }
             if (statusEl) {
                 statusEl.innerHTML = '<span class="text-orange-600 font-semibold">⏳ Testing active key against AI server...</span>';
@@ -801,9 +965,9 @@
                 }
                 alert('❌ API Error: ' + err.message + '\n\nPlease verify your key or check your internet connection.');
             } finally {
-                if (testBtn) { 
-                    testBtn.disabled = false; 
-                    testBtn.innerHTML = '<span>⚡</span> Test Active Key'; 
+                if (testBtn) {
+                    testBtn.disabled = false;
+                    testBtn.innerHTML = '<span>⚡</span> Test Active Key';
                 }
             }
         };
@@ -823,9 +987,9 @@
                     try {
                         const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
                             method: 'POST',
-                            headers: { 
-                                'Content-Type': 'application/json', 
-                                'Authorization': 'Bearer ' + activeKey 
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + activeKey
                             },
                             body: JSON.stringify({
                                 model: model,
@@ -879,11 +1043,14 @@
 
                         try {
 
-                            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${keyToTry}`, {
+                            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
 
                                 method: 'POST',
 
-                                headers: { 'Content-Type': 'application/json' },
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'x-goog-api-key': keyToTry
+                                },
 
                                 body: JSON.stringify({
 
@@ -1123,8 +1290,8 @@
 
         // GEMINI AI GENERATION
 
-                window.currentArticleMode = 'listicle';
-        window.switchArticleMode = function(mode) {
+        window.currentArticleMode = 'listicle';
+        window.switchArticleMode = function (mode) {
             window.currentArticleMode = mode;
             const cardListicle = document.getElementById('modeCardListicle');
             const cardSingle = document.getElementById('modeCardSingle');
@@ -1146,7 +1313,7 @@
             }
         };
 
-        window.generateWithGemini = async function() {
+        window.generateWithGemini = async function () {
 
             let title = document.getElementById('articleTitle').value.trim();
             const currentMode = window.currentArticleMode || 'listicle';
@@ -1583,7 +1750,7 @@ IMPORTANT:
 
         // Parse AI Output
 
-        
+
         // Parse AI Output for Single In-Depth Recipe
         function parseAiOutputSingle(text, data) {
             const getField = (label) => {
@@ -2398,8 +2565,7 @@ IMPORTANT:
                         paragraph1: getField('FLAVOR_INTRO') || getField('PARAGRAPH_1') || '',
                         ingredients: getField('INGREDIENTS') || '',
                         instructions: getField('INSTRUCTIONS') || '',
-                        proTip: getField('CHEF_TIP') || getField('PRO_TIP') || 'Store leftovers in an airtight container for up to 3 days.',
-                        paragraph2: getField('SERVING_NOTES') || getField('PARAGRAPH_2') || '',
+                        proTip: getField('CHEF_TIP') || getField('PRO_TIP') || 'Store leftovers in an airtight container for up to                       paragraph2: getField('SERVING_NOTES') || getField('PARAGRAPH_2') || '',
                         image: img
                     });
                 });
@@ -2407,7 +2573,7 @@ IMPORTANT:
 
 
 
-                        // Safety check: ensure EVERY uploaded image has a full recipe card block
+            // Safety check: ensure EVERY uploaded image has a full recipe card block
             if (data.images && data.images.length > designBlocks.length) {
                 const missingStart = designBlocks.length;
                 for (let i = missingStart; i < data.images.length; i++) {
@@ -2671,10 +2837,12 @@ IMPORTANT:
             // Full Table of Contents HTML (All recipes with anchor links; items 11+ collapsible via main.js)
             const tocItemsHTML = (data.designs && data.designs.length > 0)
                 ? data.designs.map((d, idx) => {
-                    const anchorId = d.id || d.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `recipe-${idx + 1}`;
+                    const rawTitle = String(d.h2Title || d.title || `Recipe ${idx + 1}`);
+                    const cleanTocTitle = rawTitle.replace(/^\d+\.\s*/, '');
+                    const anchorId = d.slugId || d.id || cleanTocTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || `recipe-${idx + 1}`;
                     const cls = idx >= 10 ? ' class="toc-hidden-item"' : '';
                     return `
-                    <li${cls}><a href="#${anchorId}" style="color: #e65b3c; text-decoration: none; font-weight: 600;">${idx + 1}. ${d.title}</a></li>`;
+                    <li${cls}><a href="#${anchorId}" style="color: #e65b3c; text-decoration: none; font-weight: 600;">${idx + 1}. ${cleanTocTitle}</a></li>`;
                 }).join('')
                 : sections.map(sec => `
                     <li><a href="#${sec.secId}" style="color: #e65b3c; text-decoration: none; font-weight: 600;">${sec.num}. ${sec.title}</a></li>`).join('');
@@ -3221,12 +3389,12 @@ ${tocItemsHTML}
 
             const iframe = document.getElementById('previewIframe');
             if (iframe) {
-                let previewHtml = article.htmlContent || '';
-                // Swap production image paths with local previewUrls so images render instantly in the preview before publishing
-                const imgList = (Array.isArray(uploadedImages) && uploadedImages.length > 0) 
-                    ? uploadedImages 
+                lt previewHtml = article.htmlContent | '';
+                // Swap production image paths with local previewUrls so images render instantw before publishing
+                const imgList = (Array.isArray(uploadedImages) && uploadedImages.length > 0)
+                    ? uploadedImages
                     : (article.designs ? article.designs.map(d => d.image).filter(Boolean) : []);
-                
+
                 imgList.forEach(img => {
                     if (img && img.name && img.previewUrl) {
                         const rawName = img.name;
@@ -3256,7 +3424,7 @@ ${tocItemsHTML}
 
         // Template Generator (Offline / No API Key required)
 
-        window.generateArticleTemplate = function() {
+        window.generateArticleTemplate = function () {
 
             const title = document.getElementById('articleTitle').value.trim();
 
@@ -3366,7 +3534,7 @@ ${tocItemsHTML}
 
 
         // Save GitHub Token
-        window.saveGithubToken = function() {
+        window.saveGithubToken = function () {
             const input = document.getElementById('githubToken');
             let token = input ? input.value.trim() : '';
             if (!token) {
@@ -3526,62 +3694,60 @@ ${tocItemsHTML}
         }
 
         // Manual 1-Click Vercel Redeployment Trigger
-        window.triggerManualVercelDeploy = async function() {
+        window.triggerManualVercelDeploy = async function () {
             const btn = document.getElementById('redeployVercelBtn');
             const origHtml = btn ? btn.innerHTML : '';
-            try {
-                if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span> Initializing...'; }
-                const token = getActiveGhToken();
-                const owner = 'liveetcstream-beep';
-                const repo = 'food.destinymatrixfree.com';
-                
-                const refRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main?_t=${Date.now()}`, { method: 'GET' }, token, 15000);
-                if (!refRes.ok) throw new Error('Could not fetch main branch');
-                const refData = await refRes.json();
-                const parentSha = refData.object.sha;
-                
-                const parentCommitRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/commits/${parentSha}?_t=${Date.now()}`, { method: 'GET' }, token, 15000);
-                const parentCommit = await parentCommitRes.json();
-                
-                const timeStr = new Date().toLocaleTimeString('en-US');
-                const commitRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: `Manual Vercel deploy trigger (${timeStr})`,
-                        tree: parentCommit.tree.sha,
-                        parents: [parentSha]
-                    })
-                }, token, 15000);
-                if (!commitRes.ok) throw new Error('Could not create trigger commit');
-                const newCommit = await commitRes.json();
-                
-                const patchRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ sha: newCommit.sha })
-                }, token, 15000);
-                if (!patchRes.ok) throw new Error('Could not update main branch');
-                
-                if (btn) btn.innerHTML = '<span>⚙️</span> Deploying on Vercel...';
-                
-                const depResult = await waitForVercelDeployment(newCommit.sha, token, (state, status) => {
-                    if (state === 'pending' && btn) btn.innerHTML = '<span>⏳</span> Vercel Building...';
-                    if (state === 'success' && btn) btn.innerHTML = '<span>✅</span> Live!';
-                });
-                
-                if (depResult.success === true) {
-                    alert('🎉 Vercel Deployment Completed Successfully!\n\nAll recipes and homepage updates are live on:\nhttps://food.destinymatrixfree.com');
-                } else if (depResult.success === false) {
-                    alert('⚠️ Vercel Deployment Status:\n' + (depResult.status?.description || 'Build error on Vercel'));
-                } else {
-                    alert('🚀 Vercel build triggered!\nVercel is processing your deployment now in the background.');
-                }
+            t     if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span> Initializing...'; }
+            const token = getActiveGhToken();
+            const owner = 'liveetcstream-beep';
+            const repo = 'food.destinymatrixfree.com';
+
+            const refRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/$eads/main?_t=${Date.now()}`, { method: 'GET' }, token, 15000);
+            if (!refRes.ok) throw new Error('Could not fetch main branch');
+            const refData = await refRes.json();
+            const parentSha = refData.object.sha;
+            const parentCommitRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/commits/${parentSha}?_t=${Date.now()}`, { method: 'GET' }, token, 15000);
+            const parentCommit = await parentCommitRes.json();
+
+            const timeStr = new Date().toLocaleTimeString('en-US');
+            const commitRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/commits`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: `Manual Vercel deploy trigger (${timeStr})`,
+                    tree: parea,
+                    parents: [parentSha]
+                })
+            }, token, 15000);
+            if (!commitRes.ok) throw new Error('Could not create trigger commit');
+            const newCommit = await commitRes.json();
+
+            const patchRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`, {
+                me                   headers: { 'Content-Type': 'application/json' },
+                tringify({ sha: newCommit.sha
+            })
+        }, token, 15000);
+        if (!patchRes.ok) throw new Error('Could not update main branch');
+
+        if (btn) btn.innerHTML = '<span>⚙️</span> Deploying on Vercel...';
+
+        const depResult = await waitForVercelDeplosha, token, (state, status) => {
+            if (state === 'pending' && btn) btn.innerHTML = '<span>⏳</span> Vercel Building...';
+            if (state === 'success' && btn) btn.innerHTML = '<span>✅</span> Live!';
+        });
+
+        if (depResult.success === true) {
+            alert('🎉 Vercel Deployment Completed Successfully!\n\nAll recipes and homepage updates are live on:\nhttps://food.destinymatrixfree.com');
+        } else if (depResult.success === false) {
+            alert('⚠️ Vercel Deployment Status:\n' + (depResult.status?.description || 'Build error on Vercel'));
+        } else {
+            alert('🚀 Vercel build triggered!\nVercel is processing your deployment now in the background.');
+        }
             } catch (err) {
-                alert('Redeploy note: ' + err.message);
-            } finally {
-                if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
-            }
+            alert('Redeploy note: ' + err.message);
+        } finally {
+            if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+        }
         };
 
         // Robust Commit Helper with Conflict/Rate-Limit Auto-Retry
@@ -3653,30 +3819,29 @@ ${tocItemsHTML}
             document.getElementById('githubToken').value = savedGhToken;
         }
 
-        // INTEGRATE ARTICLE INTO LISTINGS (INDEX.HTML, POSTS.HTML, SITEMAP.XML)
-        async function integrateArticleIntoListings(token, slug, title, articleData) {
-            const owner = 'liveetcstream-beep';
-            const repo = 'food.destinymatrixfree.com';
-            const siteUrl = 'https://food.destinymatrixfree.com';
-            
-            const categorySlug = (articleData.category || 'holiday-seasonal').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            const categoryBadge = articleData.category || 'Holiday & Seasonal';
-            
-            let featuredImgSrc = articleData.featuredImage || (articleData.images && articleData.images[0] ? articleData.images[0].url : '') || '';
-            if (!featuredImgSrc.startsWith('http') && !featuredImgSrc.startsWith('/')) {
-                featuredImgSrc = '/assets/images/' + featuredImgSrc;
-            } else if (featuredImgSrc.startsWith('/') && !featuredImgSrc.startsWith('/assets/images/')) {
-                featuredImgSrc = '/assets/images/' + featuredImgSrc.replace(/^\//, '');
-            }
-            const fullImgUrl = featuredImgSrc.startsWith('http') ? featuredImgSrc : (siteUrl + featuredImgSrc);
-            
-            const safeTitle = (title || 'Delicious Recipe').replace(/"/g, '&quot;');
-            const rawExcerpt = articleData.seoDescription || articleData.metaDescription || (articleData.htmlContent ? articleData.htmlContent.replace(/<[^>]*>/g, ' ').substring(0, 150) : '');
-            const cleanExcerpt = rawExcerpt.replace(/"/g, '&quot;').trim() + '...';
-            
-            const dateFormatted = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(new Date());
+        // INTEGRATE ARTICLE INTO LISTINGS (INDEX.HTML, POSTS.HTML, SIT      async function integrateArticleIntoListings(token, slug, title, articleData) {
+        const owner = 'liveetcstream-beep';
+        const repo = 'food.destinymatrixfree.com';
+        co = 'https://food.destinymatrixfree.com';
 
-            const cardHtml = `
+        const categorySlug = (articleData.category || 'holiday-seasonal').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const categoryBadge = articleData.category || 'Holiday & Seasonal';
+
+        let featuredImgSrc = articleData.featuredImage || (articleData.images && articleData.images[0] ? articleData.images[0].url : '') || '';
+        if (!featuredImgSrc.startsWith('http') && !featuredImgSrc.startsWith('/')) {
+            featuredImgSrc = '/assets/images/' + featuredImgSrc;
+        } else if (featuredImgSrc.startsWith('/') ImgSrc.startsWith('/assets/images/')) {
+            featuredImgSrc = '/assets/images/' + featuredImgSrc.replace(/^\//, '');
+        }
+        const fullImgUrl = featuredImgSrc.startsWith('http') ? featuredImgSrc : (siteUrl + featuredImgSrc);
+
+        const safeTitle = (title || 'Delicious Recipe').replace(/"/g, '&quot;');
+        cerpt = articleData.seoDescription || articleData.metaDescription || (articleData.htmlContent ? articleData.htmlContent.replace(/<[^>]*>/g, ' ').substring(0, 150) : '');
+        const cleanExcerpt = rawExcerpt.replace(/"/g, '&quot;').trim() + '...';
+
+        const dateFormatted = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(new Date());
+
+        const cardHtml = `
                 <!-- Post: ${slug} -->
                 <article class="recipe-card" data-category="${categorySlug}">
                     <div class="card-img-wrapper">
@@ -3694,78 +3859,77 @@ ${tocItemsHTML}
                     </div>
                 </article>`;
 
-            const gridNeedle = '<div class="grid-3" id="allPostsGrid">';
+        const gridNeedle = '<div class="grid-3" id="allPostsGrid">';
 
-            async function updateHtmlFileWithRetry(fileName, skipCi = true) {
-                for (let attempt = 1; attempt <= 3; attempt++) {
-                    try {
-                        const checkUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${fileName}?_t=${Date.now()}`;
-                        const res = await safeFetchGithub(checkUrl, { method: 'GET' }, token, 15000);
-                        if (!res.ok) throw new Error(`Could not fetch ${fileName} (HTTP ${res.status})`);
+        async function updateHtmlFileWithRetry(fileName, skipCi = true) {
+            for (let attempt = 1; attempt <= 3; attempt++) {
+                try {
+                    const checkUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${fileName}?_t=${Date.now()}`;
+                    const res = await safeFetchGithub(checkUrl, {
+                        method: 'GE                     if (!res.ok) throw new Error(`Could not fetch ${fileName} (HTTP ${res.status})`);
                         const fileData = await res.json();
                         const originalContent = base64ToUtf8(fileData.content);
-                        
-                        if (originalContent.includes(`/posts/${slug}`)) {
-                            return true; // Already added!
-                        }
+
+                        if(originalContent.includes(`/posts/${slug}`)) { return true; // Already added!
+                }
                         if (!originalContent.includes(gridNeedle)) {
-                            throw new Error(`Grid needle not found in ${fileName}`);
-                        }
-                        
-                        const newContent = originalContent.replace(gridNeedle, gridNeedle + '\n' + cardHtml);
-                        const commitMsg = `Add ${slug} to ${fileName}${skipCi ? ' [skip ci]' : ''}`;
-                        const { res: putRes } = await commitFileToGitHub(fileName, commitMsg, utf8ToBase64(newContent), token);
-                        if (putRes.ok) return true;
-                        if (putRes.status === 409) {
-                            console.warn(`409 conflict updating ${fileName}, attempt ${attempt}/3. Retrying...`);
-                            await new Promise(r => setTimeout(r, 1000 * attempt));
-                            continue;
-                        }
-                        throw new Error(`Failed to commit ${fileName}: HTTP ${putRes.status}`);
-                    } catch (err) {
-                        if (attempt === 3) throw err;
-                        await new Promise(r => setTimeout(r, 1000 * attempt));
-                    }
+                    throw new Error(`Grid needle not found in ${fileName}`);
                 }
-                return false;
+
+                const newContent = originalContent.replace(gridNeedle, gridNeedle + '\n' + cardHtml);
+                const commitMsg = `Add ${slug} to ${fileName}${skipCi ? ' [skip ci]' : ''}`;
+                const { res: putRes } = await commitFileToGitHub(fileName, commitMsg, utf8ToBase64(newContent), token);
+                if (putRes.ok) return true;
+                if (putRes.status === 409) {
+                    console.warn(`409 conflict updating ${fileName}, attempt ${attempt}/3. Retrying...`);
+                    await new Promise(r => setTimeout(r, 1000 * attempt));
+                    continue;
+                }
+                throw new Error(`Failed to commit ${fileName}: HTTP ${putRes.status}`);
+            } catch (err) {
+                if (attempt === 3) throw err;
+                await new Promise(r => setTimeout(r, 1000 * attempt));
+            }
+        }
+        return false;
             }
 
-            // Update posts.html first (with [skip ci])
-            setPublishButtonState(true, '📑 Updating Recipe Grid (/posts)...');
-            await updateHtmlFileWithRetry('posts.html', true);
+        // Update posts.html first (with [skip ci])
+        setPublishButtonState(true, '📑 Updating Recipe Grid (/posts)...');
+        await updateHtmlFileWithRetry('posts.html', true);
 
-            // Update sitemap.xml next (with [skip ci])
-            try {
-                setPublishButtonState(true, '🗺️ Updating sitemap.xml...');
-                for (let sAttempt = 1; sAttempt <= 3; sAttempt++) {
-                    const sUrl = `https://api.github.com/repos/${owner}/${repo}/contents/sitemap.xml?_t=${Date.now()}`;
-                    const sRes = await safeFetchGithub(sUrl, { method: 'GET' }, token, 15000);
-                    if (sRes.ok) {
-                        const sData = await sRes.json();
-                        const sContent = base64ToUtf8(sData.content);
-                        if (sContent.includes(`/posts/${slug}`)) break;
-                        const today = new Date().toISOString().split('T')[0];
-                        const newEntry = `  <url>\n    <loc>${siteUrl}/posts/${slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`;
-                        const newSitemap = sContent.replace('</urlset>', newEntry);
-                        const { res: sPutRes } = await commitFileToGitHub('sitemap.xml', `Add ${slug} to sitemap.xml [skip ci]`, utf8ToBase64(newSitemap), token);
-                        if (sPutRes.ok) break;
-                        if (sPutRes.status === 409) {
-                            await new Promise(r => setTimeout(r, 1000 * sAttempt));
-                            continue;
-                        }
+        // Update sitemap.xml next (with [skip ci])
+        try {
+            setPublishButtonState(true, '🗺️ Updating sitemap.xml...');
+            for (let sAttempt = 1; sAttempt <= 3; sAttempt++) {
+                const sUrl = `https://api.github.com/repos/${owner}/${repo}/contents/sitemap.xml?_t=${Date.now()}`;
+                const sRes = await safeFetchGithub(sUrl, { method: 'GET' }, token, 15000);
+                if (sRes.ok) {
+                    const sData = await sRes.json();
+                    const sContent = base64ToUtf8(sData.content);
+                    if (sContent.includes(`/posts/${slug}`)) break;
+                    const today = new Date().toISOString().split('T')[0];
+                    const newEntry = `  <url>\n    <loc>${siteUrl}/posts/${slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>`;
+                    const newSitemap = sContent.replace('</urlset>', newEntry);
+                    const { res: sPutRes } = await commitFileToGitHub('sitemap.xml', `Add ${slug} to sitemap.xml [skip ci]`, utf8ToBase64(newSitemap), token);
+                    if (sPutRes.ok) break;
+                    if (sPutRes.status === 409) {
+                        await new Promise(r => setTimeout(r, 1000 * sAttempt));
+                        continue;
                     }
                 }
-            } catch (sErr) {
-                console.warn('Error updating sitemap.xml:', sErr);
             }
+        } catch (sErr) {
+            console.warn('Error updating sitemap.xml:', sErr);
+        }
 
             // Update index.html LAST - WITHOUT [skip ci] so Vercel triggers EXACTLY ONE build for the entire publish!
-            setPublishButtonState(true, '🏠 Updating Homepage (index.html)...');
-            await updateHtmlFileWithRetry('index.html', false);
+            setPu blishButtonState(true, '🏠 Updating Homepage (index.html)...');
+        await updateHtmlFileWithRetry('index.html', false);
         }
 
         // PUBLISH TO GITHUB / VERCEL & DOWNLOAD (Atomic 1-Commit Git Trees API)
-        window.publishArticle = async function() {
+        window.publishArticle = async function () {
             if (!generatedArticle?.htmlContent) {
                 const titleVal = (document.getElementById('articleTitle')?.value || '').trim();
                 if (titleVal && (uploadedImages.length > 0)) {
@@ -3801,19 +3965,17 @@ ${tocItemsHTML}
                 const treeItems = [];
 
                 // 1. Upload Images as Git Blobs (Zero commits, Zero Vercel rate-limit impact!)
-                const allImgsToUpload = (generatedArticle.images && generatedArticle.images.length ? generatedArticle.images : uploadedImages) || [];
+                const al(generatedArticle.images && generatedArticle.images.length ? generatedArticle.images : uploadedImages) || [];
                 const validImages = allImgsToUpload.filter(img => img && img.name && img.previewUrl && img.previewUrl.startsWith('data:'));
-                
+
                 if (validImages.length > 0) {
-                    setPublishButtonState(true, `📸 Uploading ${validImages.length} images...`);
-                    for (let i = 0; i < validImages.length; i++) {
+                    setPublishButtonState(true, `📸 Uploading ${validImage                   for (let i = 0; i < validImages.length; i++) {
                         const img = validImages[i];
-                        const base64Data = img.previewUrl.split(',')[1];
-                        if (!base64Data) continue;
-                        
+                        const base64Data = img.previewUrl.split          if (!base64Data) continue;
+
                         const imgPath = `assets/images/${img.name}`;
                         setPublishButtonState(true, `📸 Uploading image (${i + 1}/${validImages.length})...`);
-                        
+
                         const blobSha = await createGitBlob(base64Data, 'base64', token);
                         treeItems.push({
                             path: imgPath,
@@ -3835,18 +3997,18 @@ ${tocItemsHTML}
                     sha: postBlobSha
                 });
 
-                // 3. Prepare Recipe Card HTML for homepage & posts listing
+                // 3. PrepareL for homepage & posts listing
                 const categorySlug = (generatedArticle.category || 'holiday-seasonal').toLowerCase().replace(/[^a-z0-9]+/g, '-');
                 const categoryBadge = generatedArticle.category || 'Holiday & Seasonal';
-                
+
                 let featuredImgSrc = generatedArticle.featuredImage || (generatedArticle.images && generatedArticle.images[0] ? generatedArticle.images[0].url : '') || '';
                 if (!featuredImgSrc.startsWith('http') && !featuredImgSrc.startsWith('/')) {
                     featuredImgSrc = '/assets/images/' + featuredImgSrc;
-                } else if (featuredImgSrc.startsWith('/') && !featuredImgSrc.startsWith('/assets/images/')) {
+                } else if (featuredImgSrc.startsWith('/') && !featuredh('/assets/images/')) {
                     featuredImgSrc = '/assets/images/' + featuredImgSrc.replace(/^\//, '');
                 }
                 const fullImgUrl = featuredImgSrc.startsWith('http') ? featuredImgSrc : (siteUrl + featuredImgSrc);
-                
+
                 const safeTitle = (title || 'Delicious Recipe').replace(/"/g, '&quot;');
                 const rawExcerpt = generatedArticle.seoDescription || generatedArticle.metaDescription || (generatedArticle.htmlContent ? generatedArticle.htmlContent.replace(/<[^>]*>/g, ' ').substring(0, 150) : '');
                 const cleanExcerpt = rawExcerpt.replace(/"/g, '&quot;').trim() + '...';
@@ -3999,7 +4161,7 @@ ${tocItemsHTML}
             const a = document.createElement('a');
             a.href = url;
             a.download = `${slug}.html`;
-            document.body.appendChild(a);
+            document.body.appendCh ild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
@@ -4010,7 +4172,7 @@ ${tocItemsHTML}
 
         // SYNC POSTS SITEMAP
 
-        window.syncAllPosts = async function() {
+        window.syncAllPosts = async function () {
 
             const syncBtn = document.getElementById('syncPostsBtn');
 
@@ -4050,23 +4212,22 @@ ${tocItemsHTML}
 
                     alert('❌ Sync failed: ' + (res.error || 'Unknown error'));
 
+
+
+                } catch (err) {
+
+                    alert('❌ Sync error: ' + err.message);
+
+                } finally {
+
+                    if (syncBtn) { syncBtn.disabled = false; syncBtn.innerHTML = '<span>🔄</span> Sync Sitemap'; }
+
                 }
 
-            } catch (err) {
-
-                alert('❌ Sync error: ' + err.message);
-
-            } finally {
-
-                if (syncBtn) { syncBtn.disabled = false; syncBtn.innerHTML = '<span>🔄</span> Sync Sitemap'; }
-
-            }
-
-        };
+            };
 
     </script>
 
 </body>
 
 </html>
-
