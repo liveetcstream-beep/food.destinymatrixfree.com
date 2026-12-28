@@ -2576,7 +2576,8 @@ IMPORTANT:
                         paragraph1: getField('FLAVOR_INTRO') || getField('PARAGRAPH_1') || '',
                         ingredients: getField('INGREDIENTS') || '',
                         instructions: getField('INSTRUCTIONS') || '',
-                        proTip: getField('CHEF_TIP') || getField('PRO_TIP') || 'Store leftovers in an airtight container for up to                       paragraph2: getField('SERVING_NOTES') || getField('PARAGRAPH_2') || '',
+                        proTip: getField('CHEF_TIP') || getField('PRO_TIP') || 'Store leftovers in an airtight container for up to 3 days.',
+                        paragraph2: getField('SERVING_NOTES') || getField('PARAGRAPH_2') || '',
                         image: img
                     });
                 });
@@ -3400,7 +3401,7 @@ ${tocItemsHTML}
 
             const iframe = document.getElementById('previewIframe');
             if (iframe) {
-                lt previewHtml = article.htmlContent | '';
+                let previewHtml = article.htmlContent || '';
                 // Swap production image paths with local previewUrls so images render instantw before publishing
                 const imgList = (Array.isArray(uploadedImages) && uploadedImages.length > 0)
                     ? uploadedImages
@@ -3708,12 +3709,13 @@ ${tocItemsHTML}
         window.triggerManualVercelDeploy = async function () {
             const btn = document.getElementById('redeployVercelBtn');
             const origHtml = btn ? btn.innerHTML : '';
-            t     if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span> Initializing...'; }
+            try {
+                if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span> Initializing...'; }
             const token = getActiveGhToken();
             const owner = 'liveetcstream-beep';
             const repo = 'food.destinymatrixfree.com';
 
-            const refRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/$eads/main?_t=${Date.now()}`, { method: 'GET' }, token, 15000);
+            const refRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/main?_t=${Date.now()}`, { method: 'GET' }, token, 15000);
             if (!refRes.ok) throw new Error('Could not fetch main branch');
             const refData = await refRes.json();
             const parentSha = refData.object.sha;
@@ -3726,7 +3728,7 @@ ${tocItemsHTML}
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     message: `Manual Vercel deploy trigger (${timeStr})`,
-                    tree: parea,
+                    tree: parentCommit.tree.sha,
                     parents: [parentSha]
                 })
             }, token, 15000);
@@ -3734,15 +3736,15 @@ ${tocItemsHTML}
             const newCommit = await commitRes.json();
 
             const patchRes = await safeFetchGithub(`https://api.github.com/repos/${owner}/${repo}/git/refs/heads/main`, {
-                me                   headers: { 'Content-Type': 'application/json' },
-                tringify({ sha: newCommit.sha
-            })
-        }, token, 15000);
-        if (!patchRes.ok) throw new Error('Could not update main branch');
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sha: newCommit.sha })
+            }, token, 15000);
+            if (!patchRes.ok) throw new Error('Could not update main branch');
 
-        if (btn) btn.innerHTML = '<span>⚙️</span> Deploying on Vercel...';
+            if (btn) btn.innerHTML = '<span>⚙️</span> Deploying on Vercel...';
 
-        const depResult = await waitForVercelDeplosha, token, (state, status) => {
+            const depResult = await waitForVercelDeployment(owner, repo, newCommit.sha, token, (state, status) => {
             if (state === 'pending' && btn) btn.innerHTML = '<span>⏳</span> Vercel Building...';
             if (state === 'success' && btn) btn.innerHTML = '<span>✅</span> Live!';
         });
@@ -3830,7 +3832,8 @@ ${tocItemsHTML}
             document.getElementById('githubToken').value = savedGhToken;
         }
 
-        // INTEGRATE ARTICLE INTO LISTINGS (INDEX.HTML, POSTS.HTML, SIT      async function integrateArticleIntoListings(token, slug, title, articleData) {
+        // INTEGRATE ARTICLE INTO LISTINGS (INDEX.HTML, POSTS.HTML, SITEMAP.XML)
+        async function integrateArticleIntoListings(token, slug, title, articleData) {
         const owner = 'liveetcstream-beep';
         const repo = 'food.destinymatrixfree.com';
         const siteUrl = 'https://food.destinymatrixfree.com';
@@ -3877,7 +3880,9 @@ ${tocItemsHTML}
                 try {
                     const checkUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${fileName}?_t=${Date.now()}`;
                     const res = await safeFetchGithub(checkUrl, {
-                        method: 'GE                     if (!res.ok) throw new Error(`Could not fetch ${fileName} (HTTP ${res.status})`);
+                        method: 'GET'
+                    }, token, 15000);
+                    if (!res.ok) throw new Error(`Could not fetch ${fileName} (HTTP ${res.status})`);
                         const fileData = await res.json();
                         const originalContent = base64ToUtf8(fileData.content);
 
@@ -3935,7 +3940,7 @@ ${tocItemsHTML}
         }
 
             // Update index.html LAST - WITHOUT [skip ci] so Vercel triggers EXACTLY ONE build for the entire publish!
-            setPu blishButtonState(true, '🏠 Updating Homepage (index.html)...');
+            setPublishButtonState(true, '🏠 Updating Homepage (index.html)...');
         await updateHtmlFileWithRetry('index.html', false);
         }
 
@@ -3976,13 +3981,15 @@ ${tocItemsHTML}
                 const treeItems = [];
 
                 // 1. Upload Images as Git Blobs (Zero commits, Zero Vercel rate-limit impact!)
-                const al(generatedArticle.images && generatedArticle.images.length ? generatedArticle.images : uploadedImages) || [];
+                const allImgsToUpload = (generatedArticle.images && generatedArticle.images.length ? generatedArticle.images : uploadedImages) || [];
                 const validImages = allImgsToUpload.filter(img => img && img.name && img.previewUrl && img.previewUrl.startsWith('data:'));
 
                 if (validImages.length > 0) {
-                    setPublishButtonState(true, `📸 Uploading ${validImage                   for (let i = 0; i < validImages.length; i++) {
+                    setPublishButtonState(true, `📸 Uploading ${validImages.length} images...`);
+                    for (let i = 0; i < validImages.length; i++) {
                         const img = validImages[i];
-                        const base64Data = img.previewUrl.split          if (!base64Data) continue;
+                        const base64Data = img.previewUrl.split(',')[1];
+                        if (!base64Data) continue;
 
                         const imgPath = `assets/images/${img.name}`;
                         setPublishButtonState(true, `📸 Uploading image (${i + 1}/${validImages.length})...`);
@@ -4172,7 +4179,7 @@ ${tocItemsHTML}
             const a = document.createElement('a');
             a.href = url;
             a.download = `${slug}.html`;
-            document.body.appendCh ild(a);
+            document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
@@ -4223,9 +4230,9 @@ ${tocItemsHTML}
 
                     alert('❌ Sync failed: ' + (res.error || 'Unknown error'));
 
+                }
 
-
-                } catch (err) {
+            } catch (err) {
 
                     alert('❌ Sync error: ' + err.message);
 
