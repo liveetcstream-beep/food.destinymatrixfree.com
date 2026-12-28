@@ -4034,7 +4034,7 @@ ${tocItemsHTML}
                 let featuredImgSrc = generatedArticle.featuredImage || (generatedArticle.images && generatedArticle.images[0] ? generatedArticle.images[0].url : '') || '';
                 if (!featuredImgSrc.startsWith('http') && !featuredImgSrc.startsWith('/')) {
                     featuredImgSrc = '/assets/images/' + featuredImgSrc;
-                } else if (featuredImgSrc.startsWith('/') && !featuredh('/assets/images/')) {
+                } else if (featuredImgSrc.startsWith('/') && !featuredImgSrc.startsWith('/assets/images/')) {
                     featuredImgSrc = '/assets/images/' + featuredImgSrc.replace(/^\//, '');
                 }
                 const fullImgUrl = featuredImgSrc.startsWith('http') ? featuredImgSrc : (siteUrl + featuredImgSrc);
