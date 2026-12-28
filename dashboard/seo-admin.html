@@ -571,7 +571,7 @@
                             ondrop="handleDrop(event)" ondragover="handleDragOver(event)"
                             ondragleave="handleDragLeave(event)">
 
-                            <input type="file" id="imageUpload" multiple accept="image/*" class="hidden">
+                            <input type="file" id="imageUpload" multiple accept="image/*" class="hidden" onchange="if(window.handleImageSelect) window.handleImageSelect(event)">
 
                             <div id="uploadIcon" class="text-4xl mb-3">📸</div>
 
@@ -1103,25 +1103,34 @@
         // Upload handlers (Protected against double triggers and duplicate uploads)
         let isProcessingImages = false;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const uploadArea = document.getElementById('uploadArea');
-            const fileInput = document.getElementById('imageUpload');
-            if (uploadArea && fileInput) {
-                uploadArea.addEventListener('click', (e) => {
-                    if (e.target !== fileInput && !e.target.closest('button') && !isProcessingImages) {
-                        fileInput.click();
-                    }
-                });
-                fileInput.addEventListener('change', (e) => {
-                    const files = e.target.files;
-                    if (files && files.length) {
-                        const fileArray = Array.from(files);
-                        e.target.value = '';
-                        processImageFiles(fileArray);
-                    }
-                });
+        window.handleImageSelect = function(e) {
+            const files = e && e.target && e.target.files;
+            if (files && files.length) {
+                const fileArray = Array.from(files);
+                e.target.value = '';
+                processImageFiles(fileArray);
             }
-        });
+        };
+
+        (function bindUploadArea() {
+            const bind = () => {
+                const uploadArea = document.getElementById('uploadArea');
+                const fileInput = document.getElementById('imageUpload');
+                if (uploadArea && fileInput && !uploadArea.dataset.bound) {
+                    uploadArea.dataset.bound = '1';
+                    uploadArea.addEventListener('click', (e) => {
+                        if (e.target !== fileInput && !e.target.closest('button') && !isProcessingImages) {
+                            fileInput.click();
+                        }
+                    });
+                }
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bind);
+            } else {
+                bind();
+            }
+        })();
 
         window.handleDragOver = (e) => { e.preventDefault(); e.stopPropagation(); document.getElementById('uploadArea')?.classList.add('border-orange-500', 'bg-orange-50'); };
         window.handleDragLeave = (e) => { e.preventDefault(); e.stopPropagation(); document.getElementById('uploadArea')?.classList.remove('border-orange-500', 'bg-orange-50'); };
@@ -1194,6 +1203,9 @@
 
                 uploadedImages = [...uploadedImages, ...newImages];
                 displayImages();
+            } catch (err) {
+                console.error('Image upload error:', err);
+                alert('❌ Image upload error: ' + (err && err.message ? err.message : err));
             } finally {
                 isProcessingImages = false;
                 const fileInput = document.getElementById('imageUpload');
